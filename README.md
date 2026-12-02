@@ -1,6 +1,6 @@
 # Smart Campus Room Availability Checker
 
-**Software Engineering — Assignment #04**  
+**Software Engineering — Practice #13 baseline**  
 **Student:** Bauyrzhanuly Kuanyshbek  
 **Student ID:** 24B031691
 
@@ -47,11 +47,11 @@ Times are represented as **whole minutes after midnight** (for example, `660` = 
 
 ## Tech stack
 
-React 18, TypeScript, Vite 5, Tailwind CSS, Vitest, React Testing Library, and jsdom.
+React 18, TypeScript, Vite 8.4.0, Tailwind CSS, Vitest 5.1.2, React Testing Library, and jsdom.
 
 ## Getting started
 
-**Prerequisite:** Node.js and npm (use a Node.js version compatible with the installed Vite and testing dependencies).
+**Prerequisite:** Node.js 24 and npm (matching CI).
 
 ```bash
 npm ci
@@ -67,9 +67,10 @@ npm test
 npm run build
 npm run typecheck
 npm run lint
+npm audit --audit-level=high
 ```
 
-`npm test` executes the Vitest suite once. The last recorded terminal verification for Assignment #04 showed **44 passing tests in 3 files**, a successful production build, and a successful TypeScript typecheck. Lint results are not claimed here because they have not been supplied as evidence.
+`npm test` executes the Vitest suite once. Historical Assignment #06 CI #21 recorded 58 passing tests in four files, lint, typecheck, build and the High/Critical audit gate passing. A fresh Practice #13 baseline run is required.
 
 ### Automated test organization
 
@@ -77,7 +78,8 @@ npm run lint
 | --- | ---: | --- |
 | `src/lib/availability.test.ts` | 20 | Original booking validation and regression tests (T01–T20) |
 | `src/lib/rooms.test.ts` | 19 | Room catalog, filtering, empty results, and immutability |
-| `src/App.test.tsx` | 5 | UI checks: room switching, stale-result clearing, blocked overrides, equipment filtering, and room-specific availability |
+| `src/lib/practice12.test.ts` | 8 | Shared availability acceptance scenarios |
+| `src/App.test.tsx` | 11 | UI checks: room switching, stale-result clearing, blocked overrides, equipment filtering, and room-specific availability |
 
 ## Project structure
 
