@@ -6,12 +6,18 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      repair_cross_spawn:
+        description: 'Validate and commit targeted cross-spawn lockfile repair'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   verify:
+    if: github.event_name != 'workflow_dispatch' || !inputs.repair_cross_spawn
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -42,3 +48,39 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+  repair-cross-spawn:
+    if: github.event_name == 'workflow_dispatch' && inputs.repair_cross_spawn && github.ref == 'refs/heads/practice-13-baseline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Update vulnerable transitive dependency
+        run: |
+          npm update cross-spawn --package-lock-only --ignore-scripts --no-audit
+          git diff --exit-code -- package.json
+          node -p "require('./package-lock.json').packages['node_modules/cross-spawn'].version"
+      - name: Verify repair
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm run lint
+          npm test
+          npm run typecheck
+          npm run build
+      - name: Commit verified lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m "fix: repair cross-spawn dependency for Practice 13 baseline"
+            git push origin HEAD:practice-13-baseline
+          fi
