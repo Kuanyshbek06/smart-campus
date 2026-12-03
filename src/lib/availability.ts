@@ -50,7 +50,7 @@ export function checkAvailability(input: AvailabilityInput): AvailabilityResult 
   if (duration > MAX_DURATION) {
     return {
       status: "unavailable",
-      message: `Requested duration is ${duration} minutes. Maximum is ${MAX_DURATION} minutes.`,
+      message: `Requested duration is ${duration} minutes. Maximum is ${MAX_DURATION} minutes. Please shorten your requested time slot to ${MAX_DURATION} minutes or less.`,
     };
   }
 

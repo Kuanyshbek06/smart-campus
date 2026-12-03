@@ -236,3 +236,16 @@ describe("U8 - Blocked switch accessibility", () => {
     expect(toggle).toHaveAttribute("aria-checked", "true");
   });
 });
+
+describe("U9 - Duration validation feedback (Practice #13)", () => {
+  it("rejects 121 minutes and displays actionable correction guidance", () => {
+    render(<App />);
+    selectRoom("lib-a");
+    setStart("720");
+    setEnd("841");
+    checkAvailability();
+
+    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+    expect(screen.getByText("Requested duration is 121 minutes. Maximum is 120 minutes. Please shorten your requested time slot to 120 minutes or less.")).toBeInTheDocument();
+  });
+});
